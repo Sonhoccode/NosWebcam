@@ -22,6 +22,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly H264StreamService _h264 = new();
     private readonly UnityCaptureService _unity = new(0);
     private readonly NvidiaControllerService _nvidia = new();
+    private readonly UpdateService _updater = new();
+    private UpdateInfo? _pendingUpdate;
 
     private readonly DispatcherTimer _previewTimer;
     private readonly DispatcherTimer _statusTimer;
@@ -90,6 +92,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _phonePowerDisplay = "--% | -- C";
     [ObservableProperty] private string _stageOverlayText = "";
     [ObservableProperty] private bool _isDriverMissing;
+    [ObservableProperty] private bool _hasUpdateAvailable;
+    [ObservableProperty] private string _updateBannerText = "";
 
     [ObservableProperty] private int _inspectorTabIndex;
 
@@ -156,6 +160,54 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _statusTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1200) };
         _statusTimer.Tick += async (_, _) => await StatusTickAsync();
         _statusTimer.Start();
+
+        _ = CheckUpdateSilentAsync();
+    }
+
+    private async Task CheckUpdateSilentAsync()
+    {
+        var info = await _updater.CheckForUpdateAsync();
+        if (info == null) return;
+        _pendingUpdate = info;
+        Application.Current?.Dispatcher.Invoke(() =>
+        {
+            UpdateBannerText = $"{Loc["UpdateAvailableTitle"]}: v{info.LatestVersion} (current v{UpdateService.CurrentVersion})";
+            HasUpdateAvailable = true;
+        });
+    }
+
+    [RelayCommand]
+    private async Task CheckUpdateManualAsync()
+    {
+        var info = await _updater.CheckForUpdateAsync();
+        if (info == null)
+        {
+            StreamStatus = $"{Loc["UpToDateMsg"]} (v{UpdateService.CurrentVersion})";
+            return;
+        }
+        _pendingUpdate = info;
+        UpdateBannerText = $"{Loc["UpdateAvailableTitle"]}: v{info.LatestVersion} (current v{UpdateService.CurrentVersion})";
+        HasUpdateAvailable = true;
+        AcceptUpdate();
+    }
+
+    [RelayCommand]
+    private void AcceptUpdate()
+    {
+        if (_pendingUpdate == null) return;
+        var msg = string.Format(Loc["UpdateConfirmBody"], _pendingUpdate.LatestVersion, UpdateService.CurrentVersion);
+        var res = System.Windows.MessageBox.Show(msg, Loc["UpdateConfirmTitle"], System.Windows.MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (res == System.Windows.MessageBoxResult.Yes)
+        {
+            UpdateService.OpenUrl(_pendingUpdate.DownloadUrl);
+            HasUpdateAvailable = false;
+        }
+    }
+
+    [RelayCommand]
+    private void DismissUpdate()
+    {
+        HasUpdateAvailable = false;
     }
 
     [RelayCommand]
@@ -676,6 +728,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         StopReaders();
         _unity.Dispose();
         try { _adb.RemoveForwardAsync().Wait(1500); } catch { }
+        _updater.Dispose();
         _api.Dispose();
         _cfg.Save();
     }

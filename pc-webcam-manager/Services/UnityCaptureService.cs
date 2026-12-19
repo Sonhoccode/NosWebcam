@@ -172,10 +172,20 @@ public sealed class UnityCaptureService : IDisposable
             _wantEvent = new EventWaitHandle(false, EventResetMode.AutoReset, $"UnityCapture_Want{suffix}");
             _sentEvent = new EventWaitHandle(false, EventResetMode.AutoReset, $"UnityCapture_Sent{suffix}");
 
+            var mapName = $"UnityCapture_Data{suffix}";
             var cap = Math.Max(DefaultMaxBufferBytes, requiredSize);
-            _mmf = MemoryMappedFile.CreateOrOpen($"UnityCapture_Data{suffix}", cap, MemoryMappedFileAccess.ReadWrite);
-            _accessor = _mmf.CreateViewAccessor(0, cap, MemoryMappedFileAccess.ReadWrite);
-            _mappedCapacity = cap;
+            try
+            {
+                _mmf = MemoryMappedFile.OpenExisting(mapName, MemoryMappedFileRights.ReadWrite);
+                _accessor = _mmf.CreateViewAccessor(0, 0, MemoryMappedFileAccess.ReadWrite);
+                _mappedCapacity = (int)Math.Min(_accessor.Capacity, int.MaxValue);
+            }
+            catch (FileNotFoundException)
+            {
+                _mmf = MemoryMappedFile.CreateOrOpen(mapName, cap, MemoryMappedFileAccess.ReadWrite);
+                _accessor = _mmf.CreateViewAccessor(0, cap, MemoryMappedFileAccess.ReadWrite);
+                _mappedCapacity = cap;
+            }
             IsActive = true;
             return true;
         }

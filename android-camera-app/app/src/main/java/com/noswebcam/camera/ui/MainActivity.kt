@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -42,6 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -65,7 +67,11 @@ import com.noswebcam.camera.camera.VideoCodec
 import com.noswebcam.camera.camera.WebcamPrefs
 import com.noswebcam.camera.camera.WebcamStatus
 import com.noswebcam.camera.diagnostics.DebugLogStore
+import com.noswebcam.camera.network.AppUpdateInfo
+import com.noswebcam.camera.network.UpdateChecker
 import com.noswebcam.camera.service.WebcamService
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -114,6 +120,11 @@ class MainActivity : ComponentActivity() {
         var previewEnabled by remember { mutableStateOf(WebcamPrefs.loadPreviewEnabled(this)) }
         var localBlackout by remember { mutableStateOf(status.blackout) }
         var lastTapMs by remember { mutableStateOf(0L) }
+        var updateInfo by remember { mutableStateOf<AppUpdateInfo?>(null) }
+
+        LaunchedEffect(Unit) {
+            updateInfo = withContext(Dispatchers.IO) { UpdateChecker.check(this@MainActivity) }
+        }
 
         LaunchedEffect(status.blackout) {
             localBlackout = status.blackout
@@ -385,6 +396,32 @@ class MainActivity : ComponentActivity() {
                             }
                             lastTapMs = now
                         }
+                )
+            }
+
+            updateInfo?.let { upd ->
+                AlertDialog(
+                    onDismissRequest = { updateInfo = null },
+                    title = { Text(if (vi) "Có phiên bản mới v${upd.latestVersion}" else "New Version v${upd.latestVersion}") },
+                    text = {
+                        Text(
+                            if (vi) "Phiên bản mới v${upd.latestVersion} đã sẵn sàng (hiện tại v${upd.currentVersion}). Bạn có muốn tải APK mới không?"
+                            else "Version v${upd.latestVersion} is available (current v${upd.currentVersion}). Download the new APK now?"
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            updateInfo = null
+                            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(upd.downloadUrl))) }
+                        }) {
+                            Text(if (vi) "Cập nhật" else "Update")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { updateInfo = null }) {
+                            Text(if (vi) "Để sau" else "Later")
+                        }
+                    }
                 )
             }
         }

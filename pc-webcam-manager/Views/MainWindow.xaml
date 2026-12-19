@@ -111,33 +111,57 @@
             </Border>
         </UniformGrid>
 
-        <!-- Driver Health Banner (visible only if Unity Video Capture is not registered) -->
-        <Border Grid.Row="2"
-                Visibility="{Binding IsDriverMissing, Converter={StaticResource BoolToVis}}"
-                Background="#2D1E0B"
-                BorderBrush="#D97706"
-                BorderThickness="1"
-                CornerRadius="10"
-                Padding="14,10"
-                Margin="16,0,16,12">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" FontSize="20" Foreground="#F59E0B" VerticalAlignment="Center" Margin="0,0,12,0" />
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
-                    <TextBlock Text="{Binding Loc[DriverMissingTitle]}" FontSize="13" FontWeight="SemiBold" Foreground="#FDE68A" />
-                    <TextBlock Text="{Binding Loc[DriverMissingDesc]}" FontSize="11" Foreground="#FCD34D" TextWrapping="Wrap" />
-                </StackPanel>
-                <ui:Button Grid.Column="2"
-                           Content="{Binding Loc[InstallDriverBtn]}"
-                           Appearance="Primary"
-                           VerticalAlignment="Center"
-                           Command="{Binding InstallDriverCommand}" />
-            </Grid>
-        </Border>
+        <!-- Banners Stack (Driver Missing + New Version Update Prompt) -->
+        <StackPanel Grid.Row="2" Margin="16,0,16,0">
+            <!-- Update Available Banner -->
+            <Border Visibility="{Binding HasUpdateAvailable, Converter={StaticResource BoolToVis}}"
+                    Background="#0C2A3A"
+                    BorderBrush="#38BDF8"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,10"
+                    Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ArrowDownload24" FontSize="20" Foreground="#38BDF8" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding UpdateBannerText}" FontSize="13" FontWeight="SemiBold" Foreground="#E0F2FE" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                    <ui:Button Grid.Column="2" Content="{Binding Loc[UpdateNowBtn]}" Appearance="Primary" Command="{Binding AcceptUpdateCommand}" Margin="0,0,8,0" />
+                    <ui:Button Grid.Column="3" Content="{Binding Loc[UpdateLaterBtn]}" Appearance="Secondary" Command="{Binding DismissUpdateCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- Driver Health Banner -->
+            <Border Visibility="{Binding IsDriverMissing, Converter={StaticResource BoolToVis}}"
+                    Background="#2D1E0B"
+                    BorderBrush="#D97706"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,10"
+                    Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" FontSize="20" Foreground="#F59E0B" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding Loc[DriverMissingTitle]}" FontSize="13" FontWeight="SemiBold" Foreground="#FDE68A" />
+                        <TextBlock Text="{Binding Loc[DriverMissingDesc]}" FontSize="11" Foreground="#FCD34D" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ui:Button Grid.Column="2"
+                               Content="{Binding Loc[InstallDriverBtn]}"
+                               Appearance="Primary"
+                               VerticalAlignment="Center"
+                               Command="{Binding InstallDriverCommand}" />
+                </Grid>
+            </Border>
+        </StackPanel>
 
         <!-- Main Workspace -->
         <Grid Grid.Row="3" Margin="16,0,16,16">
@@ -482,7 +506,7 @@
                                     </StackPanel>
                                 </Border>
 
-                                <Border Background="{StaticResource SurfaceElevatedBrush}" CornerRadius="8" Padding="12">
+                                <Border Background="{StaticResource SurfaceElevatedBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,12">
                                     <StackPanel>
                                         <TextBlock Text="{Binding Loc[NvidiaPathSection]}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6" />
                                         <TextBlock Text="{Binding NvidiaBroadcastPath}"
@@ -498,6 +522,12 @@
                                                    Command="{Binding BrowseNvidiaExeCommand}" />
                                     </StackPanel>
                                 </Border>
+
+                                <ui:Button Content="{Binding Loc[CheckUpdateBtn]}"
+                                           Icon="{ui:SymbolIcon ArrowDownload24}"
+                                           Appearance="Secondary"
+                                           HorizontalAlignment="Stretch"
+                                           Command="{Binding CheckUpdateManualCommand}" />
                             </StackPanel>
                         </StackPanel>
                     </ScrollViewer>

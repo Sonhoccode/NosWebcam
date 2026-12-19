@@ -90,7 +90,14 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["InstallDriverBtn"] = "Cài Driver (1-Click)",
         ["CodecTooltip"] = "MJPEG: độ trễ cực thấp (tối ưu cáp USB chơi game). H.264: tiết kiệm băng thông, mát máy hơn (tối ưu Wi-Fi & họp lâu).",
         ["NvidiaTooltip"] = "Bật để dùng xóa phông / lia cam AI của NVIDIA. Tắt khi chơi game để giải phóng 100% GPU & VRAM.",
-        ["WifiTooltip"] = "Nhập IP LAN hiển thị trên app điện thoại (điện thoại cũng tự phát mDNS _pcwebcam._tcp)."
+        ["WifiTooltip"] = "Nhập IP LAN hiển thị trên app điện thoại (điện thoại cũng tự phát mDNS _pcwebcam._tcp).",
+        ["UpdateAvailableTitle"] = "Đã có phiên bản mới",
+        ["UpdateNowBtn"] = "Cập nhật ngay",
+        ["UpdateLaterBtn"] = "Để sau",
+        ["CheckUpdateBtn"] = "Kiểm tra phiên bản mới",
+        ["UpToDateMsg"] = "Bạn đang dùng phiên bản mới nhất",
+        ["UpdateConfirmTitle"] = "Xác nhận cập nhật",
+        ["UpdateConfirmBody"] = "Có phiên bản mới v{0} (hiện tại v{1}). Bạn có muốn tải bộ cài đặt mới ngay không?"
     };
 
     private static readonly Dictionary<string, string> En = new()
@@ -154,6 +161,13 @@ public sealed class LocalizationService : INotifyPropertyChanged
         ["InstallDriverBtn"] = "Install Driver (1-Click)",
         ["CodecTooltip"] = "MJPEG: ultra-low latency (best for USB gaming). H.264: lower bandwidth & cooler phone (best for Wi-Fi & long calls).",
         ["NvidiaTooltip"] = "Enable for AI background blur / auto-frame. Turn off while gaming to free 100% GPU & VRAM.",
-        ["WifiTooltip"] = "Enter the LAN IP shown on the phone app (phone also advertises mDNS _pcwebcam._tcp)."
+        ["WifiTooltip"] = "Enter the LAN IP shown on the phone app (phone also advertises mDNS _pcwebcam._tcp).",
+        ["UpdateAvailableTitle"] = "New version available",
+        ["UpdateNowBtn"] = "Update Now",
+        ["UpdateLaterBtn"] = "Later",
+        ["CheckUpdateBtn"] = "Check for Updates",
+        ["UpToDateMsg"] = "You are on the latest version",
+        ["UpdateConfirmTitle"] = "Confirm Update",
+        ["UpdateConfirmBody"] = "Version v{0} is available (current v{1}). Download the new installer now?"
     };
 }
