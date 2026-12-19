@@ -1,0 +1,103 @@
+# ==============================================================================
+# NosWebcam - Root .gitignore
+# Covers Android (Gradle / Kotlin / Android Studio) and Python (Windows Desktop)
+# ==============================================================================
+
+# --- OS & Editor ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+
+# --- Logs & Temp ---
+*.log
+logs/
+tmp/
+temp/
+
+# --- Android / Gradle (android-camera-app) ---
+android-camera-app/.gradle/
+android-camera-app/build/
+android-camera-app/*/build/
+android-camera-app/captures/
+android-camera-app/.cxx/
+android-camera-app/.externalNativeBuild/
+android-camera-app/local.properties
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jks
+*.keystore
+*.hprof
+
+# --- Python (pc-webcam-manager) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.spec
+
+# --- .NET / WPF (pc-webcam-manager) ---
+pc-webcam-manager/bin/
+pc-webcam-manager/obj/
+*.user
+*.suo
+
+# --- AI Agent / Assistant Config & Context (never commit) ---
+.agents/
+.agent/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.claude/
+.gemini/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+**/SKILL.md
+prompts/
+*.prompt.md
+
+# --- Releases & Installer Output ---
+releases/
+installer/output/
+
+# --- Local Runtime Config / Secrets ---
+.env
+.env.local
+pc-webcam-manager/config.json
+pc-webcam-manager/config.local.json
