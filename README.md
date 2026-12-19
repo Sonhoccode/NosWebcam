@@ -151,6 +151,13 @@ Outputs are written to `releases/` (git-ignored):
 
 ---
 
+## Contact & Support
+
+- **Email:** magonsilver05@gmail.com
+- **Donate:** https://paypal.me/HSon1209
+
+---
+
 ## License
 
-MIT License (or replace with your preferred license before publishing).
+This project is licensed under the MIT License -- see the [LICENSE](LICENSE) file for details.
