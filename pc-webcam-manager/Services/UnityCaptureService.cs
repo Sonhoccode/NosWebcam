@@ -15,7 +15,8 @@ public sealed class UnityCaptureService : IDisposable
 {
     private const string CaptureDevice0Clsid = @"{5C2CD55C-92AD-4999-8666-912BD3E70010}";
     private const int HeaderSize = 32;
-    private const int DefaultMaxBufferBytes = HeaderSize + (1920 * 1080 * 4);
+    private const int MaxSharedImageSize = 0x3f48000; // 3840 * 2160 * 8 (MAX_SHARED_IMAGE_SIZE in UnityCapture)
+    private const int TotalSharedMemBytes = HeaderSize + MaxSharedImageSize + 4; // 0x3f48024
 
     public static string GetBundledDriverPath()
         => Path.Combine(AppContext.BaseDirectory, "drivers", "UnityCaptureFilter64.dll");
@@ -122,7 +123,7 @@ public sealed class UnityCaptureService : IDisposable
 
                 var header = new SharedMemHeader
                 {
-                    MaxSize = (uint)_mappedCapacity,
+                    MaxSize = (uint)MaxSharedImageSize,
                     Width = w,
                     Height = h,
                     Stride = w,
@@ -167,13 +168,14 @@ public sealed class UnityCaptureService : IDisposable
         ReleaseResources();
         try
         {
-            var suffix = _deviceIndex.ToString();
+            // UnityCapture replaces the trailing '0' with '\0' for Capture Device #1 (deviceIndex == 0)
+            var suffix = _deviceIndex == 0 ? string.Empty : ((char)('0' + _deviceIndex)).ToString();
             _mutex = new Mutex(false, $"UnityCapture_Mutx{suffix}");
             _wantEvent = new EventWaitHandle(false, EventResetMode.AutoReset, $"UnityCapture_Want{suffix}");
             _sentEvent = new EventWaitHandle(false, EventResetMode.AutoReset, $"UnityCapture_Sent{suffix}");
 
             var mapName = $"UnityCapture_Data{suffix}";
-            var cap = Math.Max(DefaultMaxBufferBytes, requiredSize);
+            var cap = Math.Max(TotalSharedMemBytes, requiredSize);
             try
             {
                 _mmf = MemoryMappedFile.OpenExisting(mapName, MemoryMappedFileRights.ReadWrite);

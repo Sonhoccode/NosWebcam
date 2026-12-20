@@ -20,8 +20,8 @@ NosWebcam splits the workload cleanly: the Android app acts purely as a lightwei
 
 ## Quick Start (End Users)
 
-1. **Install the Windows app:** Run `NosWebcam-Setup-v1.0.0.exe` (Admin privileges). The installer automatically registers `UnityCaptureFilter64.dll`, bundles `adb.exe`, and opens Private Windows Firewall rules for LAN streaming (`TCP 28480-28482`, `UDP 5353`).
-2. **Install the Android app:** Sideload `NosWebcam-Android-v1.0.0.apk` onto any Android 8.0+ (API 26+) phone.
+1. **Install the Windows app:** Run `NosWebcam-Setup-v1.0.1.exe` (Admin privileges). The installer automatically registers `UnityCaptureFilter64.dll`, bundles `adb.exe`, and opens Private Windows Firewall rules for LAN streaming (`TCP 28480-28482`, `UDP 5353`).
+2. **Install the Android app:** Sideload `NosWebcam-Android-v1.0.1.apk` onto any Android 8.0+ (API 26+) phone.
 3. **Start streaming on the phone:** Open **NosWebcam**, grant Camera permission, and tap **Start Webcam**.
 4. **Connect on Windows:** Open **NosWebcam Studio**, choose **USB** (plug in cable with USB Debugging enabled) or **Wi-Fi** (enter the phone's LAN IP), and click **Connect**.
 5. **Select your virtual camera:**
@@ -41,7 +41,7 @@ NosWebcam splits the workload cleanly: the Android app acts purely as a lightwei
 - **Hardware Protection & Diagnostics:** Foreground Service (`foregroundServiceType="camera"`), AMOLED Black Screen Mode (pure `#000000`, minimum brightness, double-tap to unlock), thermal warning above 42 C, Battery Optimization exemption prompt, mDNS (`_pcwebcam._tcp`) advertisement, and 1-tap Debug Log export.
 
 ### Windows Manager (`pc-webcam-manager/`)
-- **Zero-OBS Virtual Webcam:** Writes RGBA frames directly to `UnityCaptureFilter64.dll` via Windows Shared Memory (`UnityCapture_Data0`). Includes automatic driver health detection and a 1-click driver installer banner.
+- **Zero-OBS Virtual Webcam:** Writes RGBA frames directly to `UnityCaptureFilter64.dll` via Windows Shared Memory (`UnityCapture_Data`). Includes automatic driver health detection and a 1-click driver installer banner.
 - **USB & Wi-Fi with Auto-Reconnect:** USB mode uses bundled `tools\adb.exe` and dynamically allocates free local TCP ports (`adb forward tcp:<local> tcp:<28480..28482>`) to avoid port conflicts.
 - **Remote Camera Control & PC Transforms:** Live Exposure (EV), AF Lock, Flash/Torch, EIS, Lens/Resolution/Codec/Bitrate switching, Mirror, Rotate (`0/90/180/270 deg`), AMOLED Black toggle, and toggleable `WriteableBitmap` preview (turn off while gaming to save CPU/GPU).
 - **NVIDIA Broadcast Controller:** Launches `NVIDIA Broadcast.exe` on demand and terminates it cleanly when toggled off.
@@ -137,9 +137,9 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
 ```
 Outputs are written to `releases/` (git-ignored):
-- `releases/NosWebcam-Setup-v1.0.0.exe`
-- `releases/NosWebcam-Portable-v1.0.0-win-x64.zip`
-- `releases/NosWebcam-Android-v1.0.0.apk`
+- `releases/NosWebcam-Setup-v1.0.1.exe`
+- `releases/NosWebcam-Portable-v1.0.1-win-x64.zip`
+- `releases/NosWebcam-Android-v1.0.1.apk`
 
 ---
 

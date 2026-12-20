@@ -1,5 +1,5 @@
 #define MyAppName "NosWebcam Studio"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "NosWebcam"
 #define MyAppExeName "NosWebcamManager.exe"
 #define PublishDir "..\pc-webcam-manager\bin\Release\net8.0-windows\win-x64\publish"
